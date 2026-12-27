@@ -1,0 +1,144 @@
+==========================================================================================
+DERM AI - SIGLIP 2 COMPLETE EXPERIMENT REPORT
+==========================================================================================
+
+Report generated: 2026-12-22 12:31:55.009273
+
+1. EXPERIMENT DETAILS
+------------------------------------------------------------------------------------------
+Experiment: DERM AI - SigLIP 2
+Feature Extraction Model: google/siglip2-base-patch16-224
+Feature Dimension: 768
+Classifier: LogisticRegression
+Scaler: StandardScaler
+Total Images: 58001
+Number of Classes: 12
+Training Images: 46398
+Validation Images: 5801
+Testing Images: 5802
+Training Percentage: 80.0
+Validation Percentage: 10.0
+Testing Percentage: 10.0
+
+Classifier best configuration:
+{
+    "model": "LogisticRegression",
+    "selected_C": 0.1,
+    "validation_macro_f1": 0.8949566114616504,
+    "feature_dimension": 768,
+    "number_of_classes": 12,
+    "classes": [
+        "BCC",
+        "BKL",
+        "Chickenpox",
+        "Cowpox",
+        "Eczema",
+        "HFMD",
+        "Healthy Skin",
+        "Measles",
+        "Melanoma",
+        "Monkeypox",
+        "Nevus",
+        "Psoriasis"
+    ]
+}
+
+2. OVERALL PERFORMANCE METRICS
+------------------------------------------------------------------------------------------
+                          Metric  Training  Validation  Testing
+                Overall Accuracy    0.9611      0.9254   0.9355
+               Balanced Accuracy    0.9540      0.9040   0.9145
+                 Macro Precision    0.9374      0.8876   0.8981
+                    Macro Recall    0.9540      0.9040   0.9145
+                        Macro F1    0.9449      0.8950   0.9056
+              Weighted Precision    0.9633      0.9284   0.9380
+                 Weighted Recall    0.9611      0.9254   0.9355
+                     Weighted F1    0.9616      0.9260   0.9362
+                 Micro Precision    0.9611      0.9254   0.9355
+                    Micro Recall    0.9611      0.9254   0.9355
+                        Micro F1    0.9611      0.9254   0.9355
+Matthews Correlation Coefficient    0.9557      0.9152   0.9267
+                     Cohen Kappa    0.9556      0.9150   0.9265
+
+3. TEST SET PER-CLASS PERFORMANCE
+------------------------------------------------------------------------------------------
+       Class  Support  Precision  Recall_Sensitivity  Specificity  F1_Score  True_Positive  False_Positive  False_Negative  True_Negative
+         BCC      361     0.8571              0.8809       0.9903    0.8689            318              53              43           5388
+         BKL      208     0.6936              0.7837       0.9871    0.7359            163              72              45           5522
+  Chickenpox      364     0.8791              0.9588       0.9912    0.9172            349              48              15           5390
+      Cowpox      322     0.9938              1.0000       0.9996    0.9969            322               2               0           5478
+      Eczema      199     0.7867              0.8342       0.9920    0.8098            166              45              33           5558
+        HFMD      798     0.9888              0.9912       0.9982    0.9900            791               9               7           4995
+Healthy Skin      560     0.9875              0.9911       0.9987    0.9893            555               7               5           5235
+     Measles      262     0.9593              0.9885       0.9980    0.9737            259              11               3           5529
+    Melanoma      325     0.8860              0.9323       0.9929    0.9085            303              39              22           5438
+   Monkeypox     1400     0.9867              0.9543       0.9959    0.9702           1336              18              64           4384
+       Nevus      797     0.9593              0.8871       0.9940    0.9218            707              30              90           4975
+   Psoriasis      206     0.7990              0.7718       0.9929    0.7852            159              40              47           5556
+
+4. CLASS DISTRIBUTION
+------------------------------------------------------------------------------------------
+       Class  Total_Images  Training_Images  Validation_Images  Testing_Images
+         BCC          3611             2889                361             361
+         BKL          2079             1663                208             208
+  Chickenpox          3598             2870                364             364
+      Cowpox          3220             2576                322             322
+      Eczema          1986             1588                199             199
+        HFMD          7882             6300                784             798
+Healthy Skin          5656             4522                574             560
+     Measles          2618             2094                262             262
+    Melanoma          3256             2606                325             325
+   Monkeypox         14070            11270               1400            1400
+       Nevus          7970             6376                797             797
+   Psoriasis          2055             1644                205             206
+
+5. TEST CONFUSION MATRIX
+------------------------------------------------------------------------------------------
+              BCC  BKL  Chickenpox  Cowpox  Eczema  HFMD  Healthy Skin  Measles  Melanoma  Monkeypox  Nevus  Psoriasis
+BCC           318   27           0       0       4     0             0        0         0          0      7          5
+BKL            30  163           0       0       0     0             0        0         2          0     12          1
+Chickenpox      0    0         349       0       0     0             1        1         0         13      0          0
+Cowpox          0    0           0     322       0     0             0        0         0          0      0          0
+Eczema          1    0           0       0     166     1             0        0         0          0      0         31
+HFMD            0    0           1       1       0   791             1        2         0          2      0          0
+Healthy Skin    0    0           0       0       0     1           555        2         0          2      0          0
+Measles         0    0           0       0       0     1             1      259         0          1      0          0
+Melanoma        2    3           0       0       5     0             0        0       303          0     10          2
+Monkeypox       0    0          47       1       0     6             4        6         0       1336      0          0
+Nevus          12   42           0       0       0     0             0        0        35          0    707          1
+Psoriasis       8    0           0       0      36     0             0        0         2          0      1        159
+
+6. AUTOMATIC EXPERIMENT OBSERVATIONS
+------------------------------------------------------------------------------------------
+- Highest test-set class F1: Cowpox (0.9969)
+- Lowest test-set class F1: BKL (0.7359)
+- Largest dataset class: Monkeypox (14070 images)
+- Smallest dataset class: Eczema (1986 images)
+- Training accuracy: 0.9611
+- Validation accuracy: 0.9254
+- Test accuracy: 0.9355
+- Test balanced accuracy: 0.9145
+- Test macro F1: 0.9056
+- Test MCC: 0.9267
+
+
+7. METRIC DEFINITIONS
+------------------------------------------------------------------------------------------
+Accuracy: Proportion of all test images classified correctly.
+Balanced Accuracy: Mean recall across the classes.
+Precision: Proportion of predicted positive class samples that are correct.
+Recall: Proportion of actual class samples correctly identified.
+Macro F1: Unweighted mean of the F1 scores across classes.
+Weighted F1: Mean F1 weighted by each class's sample count.
+Specificity: True-negative rate in one-vs-rest class evaluation.
+MCC: Correlation between actual and predicted labels.
+Cohen Kappa: Agreement between predictions and labels adjusted for chance.
+
+8. METHODOLOGICAL NOTES
+------------------------------------------------------------------------------------------
+Training metrics are measured on the data used to fit the classifier.
+Validation metrics are used for model selection.
+Test metrics are reserved for final performance evaluation.
+Macro metrics give equal importance to each class, while weighted metrics account for class support.
+Specificity is calculated using a one-vs-rest approach for each class.
+This experiment is a research prototype and is not a clinically validated diagnostic system.

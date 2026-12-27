@@ -22,5 +22,23 @@ __MACOSX/
 *.joblib
 *.npy
 models/
-preprocessed data/
-preprocessed_data/
+# Ignore only heavy files inside preprocessed data, allow code files
+preprocessed data/**/*
+!preprocessed data/**/
+!preprocessed data/**/*.ipynb
+!preprocessed data/**/*.py
+!preprocessed data/**/*.txt
+!preprocessed data/**/*.json
+!preprocessed data/**/*.yaml
+!preprocessed data/**/*.yml
+!preprocessed data/**/*.md
+
+preprocessed_data/**/*
+!preprocessed_data/**/
+!preprocessed_data/**/*.ipynb
+!preprocessed_data/**/*.py
+!preprocessed_data/**/*.txt
+!preprocessed_data/**/*.json
+!preprocessed_data/**/*.yaml
+!preprocessed_data/**/*.yml
+!preprocessed_data/**/*.md
