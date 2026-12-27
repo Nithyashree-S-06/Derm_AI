@@ -1,0 +1,128 @@
+{
+  "models": {
+    "dinov2": {
+      "notebook_path": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data\\processed_images\\DINOv2_Skin_Disease_Classification.ipynb",
+      "dataset_directory": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data",
+      "image_directory": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data\\processed_images",
+      "split_configuration": "Duplicate-aware stratified group split: 80% train, then the remaining 20% split evenly into validation/test; seed 42. Notebook validation features: dinov2_12class_features\\validation_features.npz.",
+      "architecture": "DINOv2 ViT-S/14 frozen feature extractor plus a trained Linear(384, 12) head.",
+      "class_mapping_source": "Checkpoint class_names, matching the notebook's sorted CLASS_NAMES derived from LABEL_MAP.",
+      "class_names": [
+        "BCC",
+        "Benign Keratosis-like Lesions (BKL)",
+        "Chickenpox",
+        "Cowpox",
+        "Eczema",
+        "HFMD",
+        "Healthy Skin",
+        "Measles",
+        "Melanoma",
+        "Monkeypox",
+        "Nevus",
+        "Psoriasis"
+      ],
+      "input_dimensions": {
+        "channels": 3,
+        "height": 224,
+        "width": 224,
+        "feature_dimension": 384
+      },
+      "inference_preprocessing": "Resize(256, bilinear), CenterCrop(224), RGB, ImageNet normalization",
+      "processor": null
+    },
+    "dinov3": {
+      "notebook_path": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data\\processed_images\\DINOv3_ViT_S16_Skin_Disease_Classification.ipynb",
+      "dataset_directory": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data",
+      "image_directory": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data\\processed_images",
+      "split_configuration": "Group-aware splits saved as dinov3_grouped_train_split.csv, dinov3_grouped_val_split.csv, and dinov3_grouped_test_split.csv. The notebook uses an outer StratifiedGroupKFold (10 folds, shuffle=true, seed 42) followed by an inner StratifiedGroupKFold (9 folds, shuffle=true, seed 43), taking the first fold in each. Feature-head validation features are dinov3_features\\val_features.npy with val_metadata.csv.",
+      "architecture": "facebook/dinov3-vits16-pretrain-lvd1689m CLS features, fitted StandardScaler, and trained MLP head Linear(384,128) -> ReLU -> Dropout(0.35) -> Linear(128,12).",
+      "class_mapping_source": "Checkpoint classes array; labels are the notebook's fitted LabelEncoder order.",
+      "class_names": [
+        "BCC",
+        "Benign Keratosis-like Lesions (BKL)",
+        "Chickenpox",
+        "Cowpox",
+        "Eczema",
+        "HFMD",
+        "Healthy Skin",
+        "Measles",
+        "Melanoma",
+        "Monkeypox",
+        "Nevus",
+        "Psoriasis"
+      ],
+      "input_dimensions": {
+        "channels": 3,
+        "height": 224,
+        "width": 224,
+        "feature_dimension": 384
+      },
+      "inference_preprocessing": "Notebook AutoImageProcessor for facebook/dinov3-vits16-pretrain-lvd1689m",
+      "processor": {
+        "size": {
+          "height": 224,
+          "width": 224
+        },
+        "image_mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "image_std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "resample": 2,
+        "do_resize": true
+      }
+    },
+    "siglipv2": {
+      "notebook_path": "C:\\Code1\\SigLIP2_Skin_Disease_Classification.ipynb",
+      "dataset_directory": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data",
+      "image_directory": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data\\processed_images",
+      "split_configuration": "Group-aware manifests siglip2_train_split.csv, siglip2_validation_split.csv, and siglip2_test_split.csv. The notebook uses an outer StratifiedGroupKFold (10 folds, shuffle=true, seed 42) followed by an inner StratifiedGroupKFold (9 folds, shuffle=true, seed 43), taking the first fold in each; classifier training preserves feature_row/family grouping.",
+      "architecture": "google/siglip2-base-patch16-224 image encoder, 768-dimensional fitted StandardScaler, and trained scikit-learn LogisticRegression classifier.",
+      "class_mapping_source": "The saved LabelEncoder classes_ array, fitted from the notebook's mapped class_name column.",
+      "class_names": [
+        "BCC",
+        "BKL",
+        "Chickenpox",
+        "Cowpox",
+        "Eczema",
+        "HFMD",
+        "Healthy Skin",
+        "Measles",
+        "Melanoma",
+        "Monkeypox",
+        "Nevus",
+        "Psoriasis"
+      ],
+      "input_dimensions": {
+        "channels": 3,
+        "height": 224,
+        "width": 224,
+        "feature_dimension": 768
+      },
+      "inference_preprocessing": "Notebook AutoProcessor saved with the local SigLIP 2 backbone",
+      "processor": {
+        "size": {
+          "height": 224,
+          "width": 224
+        },
+        "image_mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "image_std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "resample": 2,
+        "do_resize": true
+      }
+    }
+  }
+}

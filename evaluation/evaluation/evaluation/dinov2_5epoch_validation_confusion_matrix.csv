@@ -1,0 +1,13 @@
+,BCC,Benign Keratosis,Chickenpox,Cowpox,Eczema,HFMD,Healthy,Measles,Melanoma,Monkeypox,Nevus,Psoriasis
+BCC,457,40,0,0,12,0,0,0,2,0,18,12
+Benign Keratosis,77,177,0,0,0,0,0,0,3,0,53,0
+Chickenpox,1,0,24,0,0,1,0,1,0,12,0,0
+Cowpox,0,0,0,26,0,0,0,0,0,1,0,0
+Eczema,8,0,0,0,203,1,0,0,4,0,0,83
+HFMD,0,0,0,2,1,76,1,0,0,2,0,2
+Healthy,0,0,0,0,0,1,58,0,0,2,0,0
+Measles,0,0,0,0,0,0,0,27,0,1,0,0
+Melanoma,5,3,0,0,6,0,0,0,432,0,42,2
+Monkeypox,3,0,2,0,0,3,0,1,0,142,0,0
+Nevus,19,47,0,0,0,0,0,0,60,0,1069,1
+Psoriasis,5,1,1,0,68,2,0,1,8,0,2,217

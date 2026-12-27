@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+venv311/
+__pycache__/
+.ipynb_checkpoints/
+node_modules/
+*.pth
+*.pt
+*.ckpt
+
+DS_PROJECT/
+preprocessed_data/processed_images/
+*.pyc
+.DS_Store
+__MACOSX/
+
+*.zip
+*.safetensors
+*.joblib
+*.npy
+models/
+preprocessed data/
+preprocessed_data/

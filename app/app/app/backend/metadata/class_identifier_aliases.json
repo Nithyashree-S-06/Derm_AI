@@ -1,0 +1,6 @@
+{
+  "aliases": {
+    "BKL": "Benign Keratosis-like Lesions (BKL)"
+  },
+  "source": "The SigLIP notebook's saved LabelEncoder uses BKL; DINO V2/V3 checkpoints use the full label. This shared identifier is for cross-model comparison only. Each model's original label remains unchanged in its output."
+}

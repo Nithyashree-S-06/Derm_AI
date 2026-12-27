@@ -1,0 +1,33 @@
+{
+  "method": "For each model, use the lowest maximum-class-probability threshold at which retained validation examples achieved at least 95% top-1 accuracy. This is an empirical validation-set reject threshold, not an out-of-distribution detector or a clinical guarantee.",
+  "target_selective_accuracy": 0.95,
+  "models": {
+    "dinov2": {
+      "threshold": 0.6652970314025879,
+      "validation_samples": 5273,
+      "validation_accuracy": 0.9171249762943297,
+      "retained_samples": 4774,
+      "retained_accuracy": 0.9501466275659824,
+      "coverage": 0.9053669637777356,
+      "validation_features": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data\\dinov2_12class_features\\validation_features.npz"
+    },
+    "dinov3": {
+      "threshold": 0.8860042691230774,
+      "validation_samples": 5279,
+      "validation_accuracy": 0.8884258382269369,
+      "retained_samples": 4311,
+      "retained_accuracy": 0.9501275806077476,
+      "coverage": 0.8166319378670203,
+      "validation_features": "C:\\Code1\\preprocessed_data\\dinov3_vits16_experiment\\dinov3_features\\val_features.npy"
+    },
+    "siglipv2": {
+      "threshold": 0.6489748954772949,
+      "validation_samples": 5801,
+      "validation_accuracy": 0.9253576969488019,
+      "retained_samples": 5465,
+      "retained_accuracy": 0.9500457456541629,
+      "coverage": 0.942078951904844,
+      "validation_features": "C:\\Code1\\preprocessed data\\preprocessed data\\preprocessed_data\\siglip2_experiment\\features\\siglip2_features.npy"
+    }
+  }
+}

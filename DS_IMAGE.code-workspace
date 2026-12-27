@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../Downloads/DS_PROJECT"
+		},
+		{
+			"path": "../CSV_DS"
+		},
+		{ 
+			"path": "."
+		}
+	],
+	"settings": {}
+}

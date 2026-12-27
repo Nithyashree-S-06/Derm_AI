@@ -1,0 +1,672 @@
+
+================================================================================
+INPUT CELL 1
+================================================================================
+import sys
+import platform
+import importlib.util
+import importlib.metadata as metadata
+from pathlib import Path
+
+print("=" * 65)
+print("HP LAPTOP - PROJECT ENVIRONMENT CHECK")
+print("=" * 65)
+
+print("\n1. SYSTEM")
+print("OS:", platform.platform())
+print("Python:", sys.version)
+print("Python executable:", sys.executable)
+
+print("\n2. PYTORCH AND CUDA")
+
+try:
+    import torch
+
+    print("PyTorch:", torch.__version__)
+    print("CUDA available:", torch.cuda.is_available())
+
+    if torch.cuda.is_available():
+        print("GPU:", torch.cuda.get_device_name(0))
+        print("CUDA version:", torch.version.cuda)
+        print("GPU count:", torch.cuda.device_count())
+    else:
+        print("Running without CUDA GPU acceleration.")
+
+except Exception as e:
+    print("PyTorch ERROR:", repr(e))
+
+print("\n3. REQUIRED PACKAGE CHECK")
+
+packages = [
+    "torch",
+    "torchvision",
+    "transformers",
+    "timm",
+    "catboost",
+    "tabpfn",
+    "tabicl",
+    "joblib",
+    "numpy",
+    "pandas",
+    "sklearn",
+    "PIL",
+    "cv2",
+    "safetensors"
+]
+
+for package in packages:
+    try:
+        spec = importlib.util.find_spec(package)
+        if spec is None:
+            print(f"[MISSING] {package}")
+        else:
+            print(f"[FOUND]   {package}")
+    except Exception as e:
+        print(f"[ERROR]   {package}: {e}")
+
+print("\n4. IMPORTANT MODEL FILES")
+
+ROOT = Path(r"C:\Code1")
+
+files = [
+    "models/models/models/tabpfn_model.joblib",
+    "models/models/models/tabicl_model.joblib",
+    "models/models/models/catboost_model.joblib",
+    "fusion/fusion/fusion/models/dinov2_linear_classifier.pth",
+    "preprocessed data/preprocessed data/preprocessed_data/"
+    "dinov3_vits16_experiment/models/dinov3_logistic_classifier.joblib",
+    "preprocessed data/preprocessed data/preprocessed_data/"
+    "siglip2_experiment/models/siglip2_logistic_classifier.joblib"
+]
+
+for file in files:
+    path = ROOT / file
+
+    if path.exists():
+        size_mb = path.stat().st_size / (1024 * 1024)
+        print(f"[FOUND] {file} ({size_mb:.2f} MB)")
+    else:
+        print(f"[NOT FOUND] {file}")
+
+print("\n" + "=" * 65)
+print("ENVIRONMENT CHECK COMPLETED")
+print("=" * 65)
+
+
+================================================================================
+INPUT CELL 2
+================================================================================
+import torch
+import importlib.util
+import importlib.metadata as md
+from pathlib import Path
+
+print("=" * 55)
+print("DETAILED HP PROJECT VERIFICATION")
+print("=" * 55)
+
+# 1. GPU computation test
+print("\n[1] GPU TEST")
+
+if torch.cuda.is_available():
+    try:
+        x = torch.randn(1000, 1000, device="cuda")
+        y = x @ x
+        torch.cuda.synchronize()
+        print("GPU computation: SUCCESS")
+        print("GPU:", torch.cuda.get_device_name(0))
+        print("Allocated VRAM:",
+              round(torch.cuda.memory_allocated() / 1024**3, 3), "GB")
+    except Exception as e:
+        print("GPU computation FAILED:", repr(e))
+
+# 2. Package versions
+print("\n[2] PACKAGE VERSIONS")
+
+packages = [
+    "torch", "torchvision", "transformers", "timm",
+    "catboost", "tabpfn", "tabicl", "joblib",
+    "numpy", "pandas", "scikit-learn"
+]
+
+for package in packages:
+    try:
+        print(package, ":", md.version(package))
+    except md.PackageNotFoundError:
+        print(package, ": NOT INSTALLED")
+
+# 3. Model artifact verification
+print("\n[3] MODEL FILES")
+
+root = Path(r"C:\Code1")
+
+patterns = [
+    "tabpfn_model.joblib",
+    "tabicl_model.joblib",
+    "catboost_model.joblib",
+    "best_feature_head*.pt",
+    "dinov3_logistic_classifier.joblib",
+    "siglip2_logistic_classifier.joblib",
+    "dinov2_12class_linear_classifier.pth"
+]
+
+for pattern in patterns:
+    matches = [
+        p for p in root.rglob(pattern)
+        if "__MACOSX" not in p.parts
+        and "venv" not in p.parts
+        and "venv311" not in p.parts
+    ]
+
+    print(f"\n{pattern}: {len(matches)} found")
+
+    for p in matches[:5]:
+        print(" ", p.relative_to(root),
+              f"({p.stat().st_size / 1024**2:.2f} MB)")
+
+print("\nVERIFICATION COMPLETE")
+
+
+================================================================================
+INPUT CELL 6
+================================================================================
+import importlib.metadata as md
+import importlib.util
+import sys
+
+print("PYTHON:", sys.executable)
+print("\n===== DERM AI DEPENDENCY AUDIT =====")
+
+packages = {
+    "torch": "PyTorch",
+    "torchvision": "TorchVision",
+    "transformers": "Transformers (DINOv2/DINOv3/SigLIP 2)",
+    "timm": "TIMM",
+    "catboost": "CatBoost",
+    "tabpfn": "TabPFN",
+    "tabicl": "TabICL",
+    "accelerate": "Accelerate",
+    "huggingface_hub": "HuggingFace Hub",
+    "safetensors": "SafeTensors",
+    "scikit-learn": "Scikit-learn",
+    "pandas": "Pandas",
+    "numpy": "NumPy",
+    "Pillow": "Pillow",
+    "jupyter": "Jupyter"
+}
+
+for package, description in packages.items():
+    try:
+        version = md.version(package)
+        print(f"[INSTALLED] {description}: {version}")
+    except md.PackageNotFoundError:
+        print(f"[MISSING]   {description}")
+
+print("\n===== IMPORT CHECK =====")
+
+modules = [
+    "torch", "torchvision", "transformers",
+    "timm", "catboost", "tabpfn", "tabicl"
+]
+
+for module in modules:
+    print(module, ":", bool(importlib.util.find_spec(module)))
+
+
+================================================================================
+INPUT CELL 8
+================================================================================
+from pathlib import Path
+import os
+import nbformat
+
+ROOT = Path(r"C:\Code1")
+
+SKIP_DIRS = {
+    "venv", "venv311", "__MACOSX",
+    ".git", "__pycache__", "node_modules"
+}
+
+print("========== REQUIREMENTS ==========")
+
+req = ROOT / "requirements.txt"
+
+if req.exists():
+    content = req.read_text(encoding="utf-16")
+    keywords = [
+        "torch", "torchvision", "transformers",
+        "timm", "tabpfn", "tabicl", "catboost",
+        "accelerate", "scikit-learn", "numpy",
+        "pandas", "huggingface"
+    ]
+
+    for line in content.splitlines():
+        if any(k in line.lower() for k in keywords):
+            print(line)
+
+print("\n========== REAL NOTEBOOKS ==========")
+
+for current, dirs, files in os.walk(ROOT):
+    dirs[:] = [
+        d for d in dirs
+        if d not in SKIP_DIRS and not d.startswith("._")
+    ]
+
+    for filename in files:
+        if not filename.endswith(".ipynb"):
+            continue
+
+        if filename.startswith("._"):
+            continue
+
+        path = Path(current) / filename
+
+        try:
+            nb = nbformat.read(str(path), as_version=4)
+            print(f"\nNOTEBOOK: {path}")
+
+            for i, cell in enumerate(nb.cells):
+                if cell.cell_type != "code":
+                    continue
+
+                source = cell.source
+                keys = [
+                    "tabpfn", "tabicl", "catboost",
+                    "dinov2", "dinov3", "siglip",
+                    "torch.load", "from_pretrained",
+                    "checkpoint", "model_path"
+                ]
+
+                matching = [
+                    line.strip() for line in source.splitlines()
+                    if any(k in line.lower() for k in keys)
+                ]
+
+                if matching:
+                    print(f"  Cell {i}:")
+                    for line in matching[:12]:
+                        print("   ", line[:250])
+
+        except Exception as e:
+            print(f"SKIPPED: {path.name} | {e}")
+
+print("\n========== INSPECTION COMPLETE ==========")
+
+
+================================================================================
+INPUT CELL 9
+================================================================================
+import sys
+get_ipython().system('{sys.executable} -m pip install tabpfn tabicl')
+
+
+================================================================================
+INPUT CELL 10
+================================================================================
+import tabpfn
+import tabicl
+
+print("TabPFN:", tabpfn.__version__)
+print("TabICL:", "Import successful")
+
+
+================================================================================
+INPUT CELL 11
+================================================================================
+import torch
+import torchvision
+import transformers
+import timm
+import catboost
+import tabpfn
+import tabicl
+
+print("PyTorch:", torch.__version__)
+print("TorchVision:", torchvision.__version__)
+print("Transformers:", transformers.__version__)
+print("TIMM:", timm.__version__)
+print("CatBoost:", catboost.__version__)
+print("TabPFN:", tabpfn.__version__)
+print("TabICL: OK")
+print("CUDA:", torch.cuda.is_available())
+print("GPU:", torch.cuda.get_device_name(0))
+
+
+================================================================================
+INPUT CELL 59
+================================================================================
+import tabpfn
+import tabicl
+import catboost
+
+print("TabPFN:", tabpfn.__version__)
+print("TabICL: imported successfully")
+print("CatBoost:", catboost.__version__)
+
+
+================================================================================
+INPUT CELL 61
+================================================================================
+from importlib.util import find_spec
+
+for package in ["tabpfn", "tabicl", "catboost"]:
+    print(f"{package}:",
+          "Installed" if find_spec(package) else "Not installed")
+
+
+================================================================================
+INPUT CELL 62
+================================================================================
+get_ipython().run_line_magic('pip', 'install tabicl catboost')
+
+
+================================================================================
+INPUT CELL 63
+================================================================================
+from importlib.util import find_spec
+
+for package in ["tabpfn", "tabicl", "catboost"]:
+    print(
+        f"{package}:",
+        "Installed" if find_spec(package) else "Not installed"
+    )
+
+from tabpfn import TabPFNClassifier
+from tabicl import TabICLClassifier
+from catboost import CatBoostClassifier
+
+print("\nAll three model libraries imported successfully!")
+
+
+================================================================================
+INPUT CELL 72
+================================================================================
+import numpy as np
+import pandas as pd
+
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    matthews_corrcoef,
+    classification_report,
+    confusion_matrix
+)
+
+# Common class order
+classes = np.sort(np.unique(y_train))
+
+# Obtain probabilities from each model
+tabpfn_probs = tabpfn_model.predict_proba(X_test)
+tabicl_probs = tabicl_model.predict_proba(X_test)
+catboost_probs = catboost_model.predict_proba(X_test)
+
+# Align probability columns to the same class order
+def align_probabilities(model, probs, classes):
+    aligned = np.zeros((len(probs), len(classes)))
+
+    for i, label in enumerate(model.classes_):
+        j = np.where(classes == label)[0][0]
+        aligned[:, j] = probs[:, i]
+
+    return aligned / aligned.sum(axis=1, keepdims=True)
+
+tabpfn_probs = align_probabilities(
+    tabpfn_model, tabpfn_probs, classes
+)
+tabicl_probs = align_probabilities(
+    tabicl_model, tabicl_probs, classes
+)
+catboost_probs = align_probabilities(
+    catboost_model, catboost_probs, classes
+)
+
+# Equal-weight soft voting
+ensemble_probs = np.mean(
+    [tabpfn_probs, tabicl_probs, catboost_probs],
+    axis=0
+)
+
+ensemble_predictions = classes[
+    np.argmax(ensemble_probs, axis=1)
+]
+
+print("Soft-voting ensemble completed!")
+print("\nEnsemble Evaluation")
+print("-------------------")
+print(f"Accuracy: {accuracy_score(y_test, ensemble_predictions) * 100:.2f}%")
+print(f"Balanced Accuracy: {balanced_accuracy_score(y_test, ensemble_predictions) * 100:.2f}%")
+print(f"Macro Precision: {precision_score(y_test, ensemble_predictions, average='macro', zero_division=0) * 100:.2f}%")
+print(f"Macro Recall: {recall_score(y_test, ensemble_predictions, average='macro', zero_division=0) * 100:.2f}%")
+print(f"Macro F1-score: {f1_score(y_test, ensemble_predictions, average='macro', zero_division=0) * 100:.2f}%")
+print(f"MCC: {matthews_corrcoef(y_test, ensemble_predictions):.4f}")
+
+print("\nClassification Report:")
+print(classification_report(
+    y_test, ensemble_predictions,
+    labels=classes, zero_division=0
+))
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(
+    y_test, ensemble_predictions,
+    labels=classes
+))
+
+
+================================================================================
+INPUT CELL 73
+================================================================================
+all_predictions = {
+    "TabPFN-3.5": classes[np.argmax(tabpfn_probs, axis=1)],
+    "TabICLv2": classes[np.argmax(tabicl_probs, axis=1)],
+    "CatBoost": classes[np.argmax(catboost_probs, axis=1)],
+    "Soft Voting Ensemble": ensemble_predictions
+}
+
+rows = []
+
+for name, pred in all_predictions.items():
+    rows.append({
+        "Model": name,
+        "Accuracy (%)": accuracy_score(y_test, pred) * 100,
+        "Balanced Accuracy (%)": balanced_accuracy_score(y_test, pred) * 100,
+        "Precision (Macro, %)": precision_score(y_test, pred, average="macro", zero_division=0) * 100,
+        "Recall (Macro, %)": recall_score(y_test, pred, average="macro", zero_division=0) * 100,
+        "Macro F1 (%)": f1_score(y_test, pred, average="macro", zero_division=0) * 100,
+        "MCC": matthews_corrcoef(y_test, pred)
+    })
+
+evaluation_df = pd.DataFrame(rows).round(4)
+
+display(evaluation_df)
+
+evaluation_df.to_csv(
+    "final_evaluation_matrix.csv",
+    index=False
+)
+
+print("Saved: final_evaluation_matrix.csv")
+
+
+================================================================================
+INPUT CELL 76
+================================================================================
+from pathlib import Path
+import joblib
+
+# Create a folder for saved models
+model_dir = Path("models")
+model_dir.mkdir(exist_ok=True)
+
+# Save all three trained models
+joblib.dump(tabpfn_model, model_dir / "tabpfn_model.joblib")
+joblib.dump(tabicl_model, model_dir / "tabicl_model.joblib")
+joblib.dump(catboost_model, model_dir / "catboost_model.joblib")
+
+# Save the fitted preprocessing imputer
+joblib.dump(imputer, model_dir / "imputer.joblib")
+
+print("Model saving completed!")
+print("Saved files:")
+
+for file in sorted(model_dir.glob("*.joblib")):
+    print(f"{file} — {file.stat().st_size / 1024:.1f} KB")
+
+
+================================================================================
+INPUT CELL 77
+================================================================================
+import joblib
+from pathlib import Path
+
+model_dir = Path("models")
+
+tabpfn_loaded = joblib.load(model_dir / "tabpfn_model.joblib")
+tabicl_loaded = joblib.load(model_dir / "tabicl_model.joblib")
+catboost_loaded = joblib.load(model_dir / "catboost_model.joblib")
+imputer_loaded = joblib.load(model_dir / "imputer.joblib")
+
+print("All saved objects loaded successfully!")
+print("TabPFN:", type(tabpfn_loaded).__name__)
+print("TabICL:", type(tabicl_loaded).__name__)
+print("CatBoost:", type(catboost_loaded).__name__)
+print("Imputer:", type(imputer_loaded).__name__)
+
+
+================================================================================
+INPUT CELL 78
+================================================================================
+# Test the reloaded models on the existing test data
+pfn_test = tabpfn_loaded.predict(X_test)
+icl_test = tabicl_loaded.predict(X_test)
+cat_test = catboost_loaded.predict(X_test).ravel()
+
+print("TabPFN predictions:", len(pfn_test))
+print("TabICL predictions:", len(icl_test))
+print("CatBoost predictions:", len(cat_test))
+
+print("\nAll saved models passed the prediction test!")
+
+
+================================================================================
+INPUT CELL 80
+================================================================================
+# Test predictions from all saved models
+pfn_test = tabpfn_loaded.predict(X_test)
+icl_test = tabicl_loaded.predict(X_test)
+cat_test = catboost_loaded.predict(X_test).ravel()
+
+print("TabPFN predictions:", len(pfn_test))
+print("TabICL predictions:", len(icl_test))
+print("CatBoost predictions:", len(cat_test))
+print("\nAll three models completed the prediction test!")
+
+
+================================================================================
+INPUT CELL 82
+================================================================================
+# Verify predictions from the saved TabPFN and CatBoost models
+pfn_test = tabpfn_loaded.predict(X_test)
+cat_test = catboost_loaded.predict(X_test).ravel()
+
+print("TabPFN predictions:", len(pfn_test))
+print("CatBoost predictions:", len(cat_test))
+
+
+================================================================================
+INPUT CELL 84
+================================================================================
+# Generate fresh class probabilities from all three trained models
+import numpy as np
+
+classes = np.sort(np.unique(y_train))
+
+tabpfn_probs = tabpfn_loaded.predict_proba(X_test)
+tabicl_probs = tabicl_loaded.predict_proba(X_test)
+catboost_probs = catboost_loaded.predict_proba(X_test)
+
+print("TabPFN probability shape:", tabpfn_probs.shape)
+print("TabICL probability shape:", tabicl_probs.shape)
+print("CatBoost probability shape:", catboost_probs.shape)
+
+
+================================================================================
+INPUT CELL 85
+================================================================================
+# Align model probability columns and calculate soft-voting predictions
+def align_probabilities(model, probabilities, classes):
+    aligned = np.zeros((probabilities.shape[0], len(classes)))
+    for index, class_label in enumerate(model.classes_):
+        aligned[:, np.where(classes == class_label)[0][0]] = probabilities[:, index]
+    return aligned
+
+tabpfn_probs = align_probabilities(tabpfn_loaded, tabpfn_probs, classes)
+tabicl_probs = align_probabilities(tabicl_loaded, tabicl_probs, classes)
+catboost_probs = align_probabilities(catboost_loaded, catboost_probs, classes)
+
+ensemble_probs = np.mean(
+    [tabpfn_probs, tabicl_probs, catboost_probs],
+    axis=0
+)
+
+ensemble_predictions = classes[np.argmax(ensemble_probs, axis=1)]
+
+print("Ensemble predictions:", len(ensemble_predictions))
+print("Expected test records:", len(X_test))
+
+
+================================================================================
+INPUT CELL 92
+================================================================================
+# Detailed TriTab Fusion Code Search
+
+keywords = [
+    "VotingClassifier", "VotingRegressor",
+    "predict_proba", "soft_voting",
+    "weighted", "ensemble", "stacking",
+    "np.mean", "np.average",
+    "fusion", "final_predictions",
+    "CatBoostClassifier", "TabPFNClassifier",
+    "TabICLClassifier"
+]
+
+for i, cell in enumerate(In):
+    if not isinstance(cell, str):
+        continue
+
+    if any(k.lower() in cell.lower() for k in keywords):
+        print("\n" + "=" * 70)
+        print(f"CELL INDEX: {i}")
+        print("=" * 70)
+        print(cell)
+
+
+================================================================================
+INPUT CELL 93
+================================================================================
+terms = [
+    "TabPFN", "TabICL", "CatBoost",
+    "predict_proba", "VotingClassifier",
+    "soft", "weighted", "stacking",
+    "ensemble", "fusion", "final_pred"
+]
+
+for i, cell in enumerate(In):
+    if not isinstance(cell, str):
+        continue
+
+    if "Detailed TriTab Fusion Code Search" in cell:
+        continue
+
+    lines = [
+        line.strip() for line in cell.splitlines()
+        if any(term.lower() in line.lower() for term in terms)
+    ]
+
+    if lines:
+        print(f"\n--- INPUT CELL {i} ---")
+        for line in lines:
+            print(line[:300])

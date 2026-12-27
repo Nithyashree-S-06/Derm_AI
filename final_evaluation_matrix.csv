@@ -1,0 +1,5 @@
+Model,Accuracy (%),Balanced Accuracy (%),"Precision (Macro, %)","Recall (Macro, %)",Macro F1 (%),MCC
+TabPFN-3.5,97.2973,97.2222,97.2222,97.2222,96.9697,0.967
+TabICLv2,95.9459,95.8333,93.8889,95.8333,94.252,0.9508
+CatBoost,95.9459,95.8333,95.5808,95.8333,95.6554,0.9494
+Soft Voting Ensemble,98.6486,98.6111,98.4848,98.6111,98.4817,0.9833
